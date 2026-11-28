@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7b2ff7">
+  <title>Sana.exe Has Stopped Working</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="backBtn" class="icon-btn hidden" aria-label="Back">⬅️</button>
+    <div class="topbar-title"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span> <span><span data-name>Sana</span>.exe</span></div>
+    <button id="muteBtn" class="icon-btn" aria-label="Toggle sound">🔊</button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="screen-home" class="screen active">
+      <div class="error-chip">⚠️ Fatal Error 0xD0M8</div>
+      <h1 class="title"><span class="title-big"><span data-name>Sana</span>.exe</span><span class="title-small">Has Stopped Working</span></h1>
+
+      <button class="avatar-wrap" id="avatar" aria-label="Avatar">
+        <div class="loader"><div class="loader-ring"></div><span>⏳</span></div>
+        <svg viewBox="0 0 200 210" class="avatar-svg" aria-hidden="true">
+          <circle cx="100" cy="98" r="64" fill="#3b2314"/>
+          <path d="M40 120 Q36 175 60 190 L140 190 Q164 175 160 120 Z" fill="#3b2314"/>
+          <path d="M45 210 Q50 165 100 162 Q150 165 155 210 Z" fill="#ff4d6d"/>
+          <text x="100" y="200" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="Arial">404</text>
+          <rect x="88" y="140" width="24" height="26" rx="8" fill="#f2bb8f"/>
+          <circle cx="100" cy="108" r="50" fill="#f6c9a0"/>
+          <path d="M50 100 Q55 50 100 48 Q148 50 152 100 Q130 70 100 78 Q72 70 50 100 Z" fill="#3b2314"/>
+          <circle cx="72" cy="128" r="9" fill="#ff8fab" opacity=".7"/>
+          <circle cx="128" cy="128" r="9" fill="#ff8fab" opacity=".7"/>
+          <g class="eye"><circle cx="80" cy="108" r="12" fill="#fff" stroke="#1f1147" stroke-width="3"/><circle class="pupil" cx="80" cy="102" r="4.5" fill="#1f1147"/></g>
+          <g class="eye"><circle cx="120" cy="108" r="12" fill="#fff" stroke="#1f1147" stroke-width="3"/><circle class="pupil" cx="120" cy="102" r="4.5" fill="#1f1147"/></g>
+          <path d="M86 138 q7 -6 14 0 t14 0" fill="none" stroke="#1f1147" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <p class="tap-hint" id="tapHint">Please wait... brain is loading</p>
+
+      <nav class="menu">
+        <button class="menu-btn c1" data-go="meter"><span class="emo">📟</span><b>Dumb-o-Meter</b><small>Scan any name</small></button>
+        <button class="menu-btn c2" data-go="iq"><span class="emo">🧠</span><b>IQ Test</b><small>5 easy questions</small></button>
+        <button class="menu-btn c3" data-go="smart"><span class="emo">🤔</span><b>Is she smart?</b><small>Simple yes / no</small></button>
+        <button class="menu-btn c4" data-go="fact"><span class="emo">📚</span><b>Daily Fact</b><small>100% true*</small></button>
+        <button class="menu-btn c5" data-go="finger"><span class="emo">👆</span><b>Fingerprint</b><small>Identity check</small></button>
+        <button class="menu-btn c6" data-go="leader"><span class="emo">🏆</span><b>Leaderboard</b><small>World's dumbest</small></button>
+        <button class="menu-btn c7 wide" data-go="cert"><span class="emo">📜</span><b>Official Certificate</b><small>Download &amp; share</small></button>
+      </nav>
+      <p class="fineprint">*Facts not checked by anyone. Ever. 🧪 Lab-certified nonsense.</p>
+    </section>
+
+    <!-- DUMB-O-METER -->
+    <section id="screen-meter" class="screen">
+      <div class="lab-badge">🧪 LAB 404 · DUMBNESS DIVISION</div>
+      <h2>Dumb-o-Meter™</h2>
+      <p class="sub">Type any name. Our highly scientific machine will measure their dumbness.</p>
+      <div class="input-row">
+        <input id="meterInput" type="text" placeholder="Enter a name..." maxlength="30" autocomplete="off">
+        <button id="scanBtn" class="btn pink">Scan 🔍</button>
+      </div>
+      <div class="meter-stage" id="meterStage">
+        <div class="scan-target"><span class="scan-face">🧑</span><div class="laser"></div></div>
+        <p class="scan-status" id="scanStatus">Ready to scan.</p>
+        <div class="meter" id="meter">
+          <div class="meter-fill" id="meterFill"></div>
+          <div class="meter-ticks"><i>0</i><i>25</i><i>50</i><i>75</i><i>100</i></div>
+          <div class="crack">💥</div>
+        </div>
+        <div class="meter-num" id="meterNum">0%</div>
+      </div>
+      <div class="result-card hidden" id="meterResult"></div>
+    </section>
+
+    <!-- IQ TEST -->
+    <section id="screen-iq" class="screen">
+      <div class="lab-badge">🧪 OFFICIAL <span data-name>Sana</span> IQ TEST</div>
+      <div id="iqQuiz">
+        <div class="progress"><div class="progress-fill" id="iqProgress"></div></div>
+        <p class="q-count" id="iqCount">Question 1/5</p>
+        <h2 class="question" id="iqQuestion"></h2>
+        <div class="options" id="iqOptions"></div>
+        <p class="reaction" id="iqReaction"></p>
+      </div>
+      <div id="iqAnalyzing" class="hidden center">
+        <div class="big-spinner"></div>
+        <p class="scan-status">Analysing answers with Science™...</p>
+      </div>
+      <div id="iqResult" class="hidden"></div>
+    </section>
+
+    <!-- IS SANA SMART -->
+    <section id="screen-smart" class="screen">
+      <div class="lab-badge">🧪 PUBLIC OPINION POLL</div>
+      <h2 class="huge">Is <span data-name>Sana</span> smart?</h2>
+      <p class="sub" id="smartTaunt">Answer honestly.</p>
+      <div class="arena" id="arena">
+        <button class="btn green runaway" id="yesBtn">YES</button>
+        <button class="btn pink" id="noBtn">NO</button>
+      </div>
+      <div class="result-card hidden" id="smartResult"></div>
+    </section>
+
+    <!-- DAILY FACT -->
+    <section id="screen-fact" class="screen">
+      <div class="lab-badge">🧪 DAILY <span data-name>SANA</span> FACT</div>
+      <div class="fact-card" id="factCard">
+        <div class="fact-num" id="factNum">Fact #1</div>
+        <p class="fact-text" id="factText"></p>
+        <div class="stamp small">VERIFIED*</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn yellow" id="nextFact">Another fact 🔄</button>
+        <button class="btn green" id="shareFact">Share 📤</button>
+      </div>
+      <p class="fineprint">*Verified by nobody.</p>
+    </section>
+
+    <!-- FINGERPRINT -->
+    <section id="screen-finger" class="screen">
+      <div class="lab-badge">🧪 BIOMETRIC SECURITY LAB</div>
+      <h2>Fingerprint Scanner</h2>
+      <p class="sub" id="fingerStatus">Place your thumb on the scanner and HOLD.</p>
+      <div class="pad-wrap">
+        <div class="pad" id="pad">
+          <svg viewBox="0 0 100 100" class="print" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <path d="M30 30 Q50 12 70 30"/><path d="M24 42 Q50 10 76 42"/>
+              <path d="M34 44 Q50 26 66 44 Q70 60 64 76"/><path d="M40 50 Q50 38 60 50 Q62 66 54 84"/>
+              <path d="M50 52 Q52 70 44 86"/><path d="M26 54 Q28 40 36 36"/><path d="M28 64 Q30 70 34 76"/>
+              <path d="M74 54 Q74 66 70 74"/><path d="M38 60 Q38 72 32 84"/>
+            </g>
+          </svg>
+          <div class="pad-laser"></div>
+        </div>
+        <div class="ring" id="ring"></div>
+      </div>
+      <div class="result-card hidden" id="fingerResult"></div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="screen-leader" class="screen">
+      <div class="lab-badge">🧪 GLOBAL RANKINGS · UPDATED NEVER</div>
+      <h2>🌍 World's Dumbest People</h2>
+      <ol class="board" id="board"></ol>
+      <button class="btn purple full" id="removeBtn">Remove <span data-name>Sana</span> from #1 🗑️</button>
+      <p class="sub center" id="removeMsg"></p>
+    </section>
+
+    <!-- CERTIFICATE -->
+    <section id="screen-cert" class="screen">
+      <div class="lab-badge">🧪 OFFICE OF OFFICIAL DOCUMENTS</div>
+      <h2>Certificate of Dumbness</h2>
+      <img id="certImg" class="cert-img" alt="Official Certificate of Dumbness">
+      <div class="btn-row">
+        <button class="btn yellow" id="certDownload">Download ⬇️</button>
+        <button class="btn green" id="certShare">WhatsApp 💬</button>
+      </div>
+      <button class="btn blue full" id="certNew">Print a new one 🖨️</button>
+    </section>
+  </main>
+
+  <!-- SECRET -->
+  <div class="modal hidden" id="secret" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="heart">💖</div>
+      <h3 id="secretTitle"></h3>
+      <p id="secretMsg"></p>
+      <button class="btn pink full" id="secretClose">Aww, close 🥹</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <canvas id="confetti"></canvas>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
